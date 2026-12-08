@@ -619,8 +619,14 @@ export default function SeatModal({ seat: initial, library, onClose, onChanged }
   const formKey = seat.hours.map((h) => (h ? 1 : 0)).join('');
 
   return (
-    <div className="modal-back" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
+    <div
+      className="modal-back !z-[60]"
+      onClick={onClose}
+    >
+      <div
+        className="modal pb-[calc(2rem+env(safe-area-inset-bottom,0px))]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="plaque">{seat.seat_number}</div>
