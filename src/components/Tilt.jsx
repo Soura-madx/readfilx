@@ -3,10 +3,13 @@ import { useRef } from 'react';
 const reduced = () =>
   typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
+
 // 3D hover-tilt wrapper with a moving glare.
 export default function Tilt({ children, className = '', max = 9, ...rest }) {
   const ref = useRef(null);
 
+  const isTouch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+if (isTouch) return <div className={className}>{children}</div>;
   const onMove = (e) => {
     const el = ref.current;
     if (!el || reduced() || e.pointerType === 'touch') return;
