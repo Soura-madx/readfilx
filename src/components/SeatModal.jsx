@@ -658,6 +658,7 @@ export default function SeatModal({ seat: initial, library, onClose, onChanged }
           )}
         </div>
       </div>
-    </div>
+    </div>,
+  document.body
   );
 }
