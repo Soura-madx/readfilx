@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BookOpen, IndianRupee, LayoutGrid, LogOut, Settings, Users } from 'lucide-react';
 import { useFx } from './Fx.jsx';
@@ -13,6 +14,15 @@ export default function Navbar({ subtitle }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const fx = useFx();
+  const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    const check = () => setModalOpen(Boolean(document.querySelector('.modal-back')));
+    check();
+    const obs = new MutationObserver(check);
+    obs.observe(document.body, { childList: true, subtree: true });
+    return () => obs.disconnect();
+  }, []);
 
   const logout = async () => {
     const ok = await fx.confirm({
@@ -28,7 +38,11 @@ export default function Navbar({ subtitle }) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 px-3 pt-3">
+      <header
+        className={`sticky top-0 z-20 px-3 pt-3 transition-opacity duration-150 ${
+          modalOpen ? 'pointer-events-none opacity-0' : 'opacity-100'
+        }`}
+      >
         <div className="liquid mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-[26px] px-3 py-2.5 sm:px-4">
           <Link to="/admin" className="flex min-w-0 items-center gap-3">
             <div className="logo3d">
@@ -55,18 +69,20 @@ export default function Navbar({ subtitle }) {
         </div>
       </header>
 
-      {/* Mobile floating bottom bar */}
-      <nav className="liquid fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] z-40 flex rounded-[26px] p-1.5 lg:hidden">
-        {NAV.map(({ to, label, icon: Icon }) => {
-          const active = pathname === to;
-          return (
-            <Link key={to} to={to} className={`tab-item ${active ? 'active' : ''}`}>
-              <Icon size={19} />
-              <span>{label}</span>
-            </Link>
-          );
-        })}
-      </nav>
+      {/* Mobile floating bottom bar — modal khulne par auto-hide */}
+      {!modalOpen && (
+        <nav className="liquid fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] z-20 flex rounded-[26px] p-1.5 lg:hidden">
+          {NAV.map(({ to, label, icon: Icon }) => {
+            const active = pathname === to;
+            return (
+              <Link key={to} to={to} className={`tab-item ${active ? 'active' : ''}`}>
+                <Icon size={19} />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      )}
     </>
   );
 }
