@@ -620,7 +620,7 @@ export default function SeatModal({ seat: initial, library, onClose, onChanged }
 
   return (
     <div
-      className="modal-back !z-[200]"
+      className="modal-back !z-[30]"
       onClick={onClose}
     >
       <div
